@@ -14,7 +14,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.5
-      - run: unzip -q OppoKeyMapper_Android_Project.zip
+      - name: Unzip project
+        run: |
+          for z in *.zip; do unzip -qo "$z"; done
+      - name: Fix compile error
+        run: |
+          sed -i 's/InputDevice.getDeviceIds()$/InputDevice.getDeviceIds().toList()/' OppoKeyMapper/app/src/main/java/com/friend/keymapper/MainActivity.kt
       - run: gradle assembleDebug
         working-directory: OppoKeyMapper
       - uses: actions/upload-artifact@v4
